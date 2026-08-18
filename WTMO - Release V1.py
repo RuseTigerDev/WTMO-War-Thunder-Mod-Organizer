@@ -121,12 +121,12 @@ class DownloadThread(QThread):
             if filename:
                 filename = unquote(filename)
 
-        # 2. Validate Header Filename
+        # Validate Header Filename
         # If header exists but is generic, then fall through to URL parsing
         if filename and filename != 'mod_download.zip':
             return filename
 
-        # 3. Fallback to the Actual Downloaded URL (response.url) 
+        # Fallback to the Actual Downloaded URL (response.url) 
         final_url = response.url if hasattr(response, 'url') else url
         parsed_path = urlparse(final_url).path
         url_filename = os.path.basename(parsed_path)
@@ -293,7 +293,7 @@ class ModOrganizer(QMainWindow):
         left_layout.setContentsMargins(0, 0, 0, 0)
         left_layout.setSpacing(5)
         
-                # Game Logo area
+        # Game Logo area
         self.logo_frame = QFrame()
         self.logo_frame.setFrameStyle(QFrame.Shape.Box | QFrame.Shadow.Sunken)
         self.logo_frame.setMinimumHeight(150)
@@ -307,9 +307,9 @@ class ModOrganizer(QMainWindow):
         image_path = script_dir / "War Thunder Mod Manager full logo Color.png"
         pixmap = QPixmap(str(image_path))
         
-        # 2. Check if the image loaded successfully
+        # Check if the image loaded successfully
         if not pixmap.isNull():
-            # 3. Scale the image to fit nicely without stretching
+            # Scale the image to fit nicely without stretching
             # Adjust 200 (max width) and 150 (max height) to your desired logo size
             scaled_pixmap = pixmap.scaled(
                 280, 160, 
@@ -335,19 +335,10 @@ class ModOrganizer(QMainWindow):
         
         # Donation/Tools area
         self.tools_frame = QFrame()
-        # Note: In PyQt6, strict enum usage may require .value for bitwise operations:
-        # self.tools_frame.setFrameStyle(QFrame.Shape.Box.value | QFrame.Shadow.Sunken.value)
         self.tools_frame.setFrameStyle(QFrame.Shape.Box | QFrame.Shadow.Sunken)
-        
         tools_layout = QVBoxLayout(self.tools_frame)
-        
-        # 1. Use QTextBrowser instead of QTextEdit for read-only rich text with links
         self.tools_text = QTextBrowser()
-        
-        # 2. Enable opening external links in the default web browser
         self.tools_text.setOpenExternalLinks(True)
-        
-        # 3. Use HTML to ensure clean formatting and a clickable link
         info_text = (
             "<p>Donation links, guides, or other tools. \nExists for text information, no images.</p>"
             "<p>Please check my github:<br>"
